@@ -104,6 +104,10 @@ describe("public api", () => {
       "InputNumber",
       "InputCheckbox",
       "InputCaptcha",
+      "ModalBottom",
+      "ModalTop",
+      "ModalLeft",
+      "ModalRight",
     ]) {
       expect((lib as Record<string, unknown>)[name], name).toBeDefined();
     }

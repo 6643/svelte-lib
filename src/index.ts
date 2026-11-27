@@ -46,6 +46,10 @@ export { default as StackBox } from "./StackBox.svelte";
 // Interaction
 // 合并了源实现的 BottomModal/TopModal/LeftModal/RightModal: 一处 mode 参数
 export { default as Modal } from "./Modal.svelte";
+export { default as ModalBottom } from "./ModalBottom.svelte";
+export { default as ModalTop } from "./ModalTop.svelte";
+export { default as ModalLeft } from "./ModalLeft.svelte";
+export { default as ModalRight } from "./ModalRight.svelte";
 export type { ModalMode, ModalProps } from "./modalTypes.ts";
 export { default as Expand } from "./Expand.svelte";
 export { default as Carousel } from "./Carousel.svelte";

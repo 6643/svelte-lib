@@ -2,6 +2,8 @@ import { render, fireEvent } from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { createRawSnippet, tick } from "svelte";
 import Modal from "./Modal.svelte";
+import ModalBottom from "./ModalBottom.svelte";
+import ModalRight from "./ModalRight.svelte";
 import Expand from "./Expand.svelte";
 import CarouselHost from "../test/fixtures/CarouselHost.svelte";
 import ModalToggle from "../test/fixtures/ModalToggle.svelte";
@@ -14,6 +16,25 @@ afterEach(() => {
 });
 
 describe("Modal", () => {
+  describe("文件级变体", () => {
+    it("ModalBottom 固定渲染 bottom 方向", async () => {
+      const { container } = render(ModalBottom, { props: { open: true } });
+      await tick();
+
+      expect(container.querySelector("dialog")?.classList.contains("bottom")).toBe(true);
+    });
+
+    it("ModalRight 固定渲染 right 方向并支持 Esc", async () => {
+      const onClose = vi.fn();
+      const { container } = render(ModalRight, { props: { open: true, onClose } });
+      const dialog = container.querySelector("dialog") as HTMLDialogElement;
+
+      await fireEvent.keyDown(dialog, { key: "Escape" });
+      expect(dialog.classList.contains("right")).toBe(true);
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it("open=false 时不挂载 dialog", () => {
     const { container } = render(Modal, { props: { mode: "bottom", open: false } });
 
