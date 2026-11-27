@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { roundCss } from '../utils/round.ts';
-	import type { TabDirection } from '../tabTypes.ts';
+	import { roundCss } from './utils/round.ts';
+	import type { TabDirection } from './tabTypes.ts';
 
 	type Props = {
 		// single: 一次只渲染当前项; list: 全部渲染 (nav 模式靠滚动联动)

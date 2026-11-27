@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import * as lib from "./index.ts";
 
 // 与 solid-lib/src/_.ts 的公开符号对齐 (回归护栏, 不是驱动测试).
@@ -91,6 +93,24 @@ const EXPECTED = [
 ] as const;
 
 describe("public api", () => {
+  it("组件实现文件按族名前缀扁平放置", () => {
+    const root = resolve(import.meta.dirname);
+    const flatFiles = [
+      "InputTextField.svelte",
+      "InputNumberField.svelte",
+      "InputRangeField.svelte",
+      "InputCheckField.svelte",
+      "InputCaptchaField.svelte",
+      "TabPanel.svelte",
+      "tabNavMetrics.ts",
+      "inputCaptcha.ts",
+    ];
+
+    expect(flatFiles.every((file) => existsSync(resolve(root, file)))).toBe(true);
+    expect(existsSync(resolve(root, "input"))).toBe(false);
+    expect(existsSync(resolve(root, "tab/Panel.svelte"))).toBe(false);
+  });
+
   it.each(EXPECTED)("%s 已导出且非空", (name) => {
     const value = (lib as Record<string, unknown>)[name];
     expect(value).toBeDefined();

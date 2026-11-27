@@ -12,8 +12,8 @@
 	import { currentPath, panelScrollKey, readTabIndex, writeTabIndex } from './tabState.svelte.ts';
 	import { createDebounce } from './utils/createDebounce.ts';
 	import { useResize } from './hooks/useResize.ts';
-	import { computeNavMetrics, measurePanels } from './tab/navMetrics.ts';
-	import TabPanel from './tab/Panel.svelte';
+	import { computeNavMetrics, measurePanels } from './tabNavMetrics.ts';
+	import TabPanel from './TabPanel.svelte';
 	import type { TabDirection, TabItem, TabMode } from './tabTypes.ts';
 
 	const DEFAULT_KEY: Record<TabMode, string> = {

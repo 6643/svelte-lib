@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { applyCaptchaInput, filterCaptchaText } from "./captcha.ts";
+import { applyCaptchaInput, filterCaptchaText } from "./inputCaptcha.ts";
 
 const rules = { matcher: /^\w$/, limit: 3 };
 

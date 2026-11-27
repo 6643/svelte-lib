@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Field from '../Field.svelte';
-	import Button from '../Button.svelte';
-	import { icon_add, icon_remove } from '../svgicons.ts';
-	import type { Validate } from '../inputTypes.ts';
+	import Field from './Field.svelte';
+	import Button from './Button.svelte';
+	import { icon_add, icon_remove } from './svgicons.ts';
+	import type { Validate } from './inputTypes.ts';
 
 	type Props = {
 		label: string;

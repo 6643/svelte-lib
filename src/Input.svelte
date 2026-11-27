@@ -1,9 +1,9 @@
 <script lang="ts">
-	import TextField from './input/TextField.svelte';
-	import NumberField from './input/NumberField.svelte';
-	import RangeField from './input/RangeField.svelte';
-	import CheckField from './input/CheckField.svelte';
-	import CaptchaField from './input/CaptchaField.svelte';
+	import TextField from './InputTextField.svelte';
+	import NumberField from './InputNumberField.svelte';
+	import RangeField from './InputRangeField.svelte';
+	import CheckField from './InputCheckField.svelte';
+	import CaptchaField from './InputCaptchaField.svelte';
 	import type { InputProps } from './inputTypes.ts';
 
 	// 三种绑定值共用一套 $bindable: 由 mode 决定实际用哪个

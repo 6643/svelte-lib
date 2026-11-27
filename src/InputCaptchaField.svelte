@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Field from '../Field.svelte';
-	import Button from '../Button.svelte';
-	import { icon_content_paste } from '../svgicons.ts';
-	import { applyCaptchaInput, filterCaptchaText } from './captcha.ts';
+	import Field from './Field.svelte';
+	import Button from './Button.svelte';
+	import { icon_content_paste } from './svgicons.ts';
+	import { applyCaptchaInput, filterCaptchaText } from './inputCaptcha.ts';
 
 	type Props = {
 		label: string;

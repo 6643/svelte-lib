@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { computeNavMetrics, measurePanels } from "./navMetrics.ts";
+import { computeNavMetrics, measurePanels } from "./tabNavMetrics.ts";
 
 const rect = (top: number, height: number) => ({ top, bottom: top + height, height });
 

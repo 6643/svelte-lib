@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import Field from '../Field.svelte';
-	import type { Validate } from '../inputTypes.ts';
+	import Field from './Field.svelte';
+	import type { Validate } from './inputTypes.ts';
 
 	type Props = {
 		// text / password / email / tel / textarea 共用一套外壳, 由 mode 决定控件
