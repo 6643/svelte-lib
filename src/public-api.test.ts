@@ -93,6 +93,22 @@ const EXPECTED = [
 ] as const;
 
 describe("public api", () => {
+  it("文件级 Button/Input 变体已导出", () => {
+    for (const name of [
+      "ButtonIcon",
+      "ButtonText",
+      "ButtonFilled",
+      "ButtonOutlined",
+      "InputText",
+      "InputTextarea",
+      "InputNumber",
+      "InputCheckbox",
+      "InputCaptcha",
+    ]) {
+      expect((lib as Record<string, unknown>)[name], name).toBeDefined();
+    }
+  });
+
   it("组件实现文件按族名前缀扁平放置", () => {
     const root = resolve(import.meta.dirname);
     const flatFiles = [

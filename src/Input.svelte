@@ -1,9 +1,14 @@
 <script lang="ts">
-	import TextField from './InputTextField.svelte';
-	import NumberField from './InputNumberField.svelte';
-	import RangeField from './InputRangeField.svelte';
-	import CheckField from './InputCheckField.svelte';
-	import CaptchaField from './InputCaptchaField.svelte';
+	import InputText from './InputText.svelte';
+	import InputTextarea from './InputTextarea.svelte';
+	import InputPassword from './InputPassword.svelte';
+	import InputEmail from './InputEmail.svelte';
+	import InputTel from './InputTel.svelte';
+	import InputNumber from './InputNumber.svelte';
+	import InputRange from './InputRange.svelte';
+	import InputCheckbox from './InputCheckbox.svelte';
+	import InputRadio from './InputRadio.svelte';
+	import InputCaptcha from './InputCaptcha.svelte';
 	import type { InputProps } from './inputTypes.ts';
 
 	// 三种绑定值共用一套 $bindable: 由 mode 决定实际用哪个
@@ -33,7 +38,7 @@
 </script>
 
 {#if rangeProps}
-	<RangeField
+	<InputRange
 		label={rangeProps.label}
 		bind:value={() => numericValue, (next) => (value = next)}
 		min={rangeProps.min}
@@ -44,7 +49,7 @@
 		right={rangeProps.right}
 	/>
 {:else if numberProps}
-	<NumberField
+	<InputNumber
 		label={numberProps.label}
 		bind:value={() => numericValue, (next) => (value = next)}
 		readonly={numberProps.readonly}
@@ -54,10 +59,9 @@
 		validate={numberProps.validate}
 	/>
 {:else if checkProps}
-	<CheckField kind="checkbox" label={checkProps.label} bind:checked disabled={checkProps.disabled} />
+	<InputCheckbox label={checkProps.label} bind:checked disabled={checkProps.disabled} />
 {:else if radioProps}
-	<CheckField
-		kind="radio"
+	<InputRadio
 		label={radioProps.label}
 		value={stringValue}
 		bind:group
@@ -65,7 +69,7 @@
 		name={radioProps.name}
 	/>
 {:else if captchaProps}
-	<CaptchaField
+	<InputCaptcha
 		label={captchaProps.label}
 		bind:value={() => stringValue, (next) => (value = next)}
 		length={captchaProps.length}
@@ -73,8 +77,7 @@
 		pattern={captchaProps.pattern}
 	/>
 {:else if textAreaProps}
-	<TextField
-		mode="textarea"
+	<InputTextarea
 		label={textAreaProps.label}
 		bind:value={() => stringValue, (next) => (value = next)}
 		readonly={textAreaProps.readonly}
@@ -84,16 +87,50 @@
 		row={textAreaProps.row}
 	/>
 {:else if textProps}
-	<TextField
-		mode={textProps.mode}
-		label={textProps.label}
-		bind:value={() => stringValue, (next) => (value = next)}
-		readonly={textProps.readonly}
-		minLen={textProps.minLen}
-		maxLen={textProps.maxLen}
-		left={textProps.left}
-		rightSlot={textProps.right}
-		validate={textProps.validate}
-		pattern={textProps.mode === 'tel' ? textProps.pattern : undefined}
-	/>
+	{#if textProps.mode === 'text'}
+		<InputText
+			label={textProps.label}
+			bind:value={() => stringValue, (next) => (value = next)}
+			readonly={textProps.readonly}
+			minLen={textProps.minLen}
+			maxLen={textProps.maxLen}
+			left={textProps.left}
+			right={textProps.right}
+			validate={textProps.validate}
+		/>
+	{:else if textProps.mode === 'password'}
+		<InputPassword
+			label={textProps.label}
+			bind:value={() => stringValue, (next) => (value = next)}
+			readonly={textProps.readonly}
+			minLen={textProps.minLen}
+			maxLen={textProps.maxLen}
+			left={textProps.left}
+			right={textProps.right}
+			validate={textProps.validate}
+		/>
+	{:else if textProps.mode === 'email'}
+		<InputEmail
+			label={textProps.label}
+			bind:value={() => stringValue, (next) => (value = next)}
+			readonly={textProps.readonly}
+			minLen={textProps.minLen}
+			maxLen={textProps.maxLen}
+			left={textProps.left}
+			right={textProps.right}
+			validate={textProps.validate}
+		/>
+	{:else}
+		<InputTel
+			label={textProps.label}
+			bind:value={() => stringValue, (next) => (value = next)}
+			readonly={textProps.readonly}
+			minLen={textProps.minLen}
+			maxLen={textProps.maxLen}
+			left={textProps.left}
+			right={textProps.right}
+			validate={textProps.validate}
+			pattern={textProps.pattern}
+		/>
+	{/if}
 {/if}

@@ -1,11 +1,33 @@
 import { render, fireEvent } from "@testing-library/svelte";
 import { describe, expect, it, vi } from "vite-plus/test";
 import Button from "./Button.svelte";
+import ButtonIcon from "./ButtonIcon.svelte";
+import ButtonFilled from "./ButtonFilled.svelte";
 import { icon_add } from "./svgicons.ts";
 
 const buttonOf = (container: HTMLElement) => container.querySelector("button") as HTMLButtonElement;
 
 describe("Button", () => {
+  describe("文件级变体", () => {
+    it("ButtonIcon 直接渲染 icon 外观并响应点击", async () => {
+      const onclick = vi.fn();
+      const { container } = render(ButtonIcon, {
+        props: { icon: icon_add, onclick, ariaLabel: "添加" },
+      });
+
+      expect(buttonOf(container).classList.contains("icon")).toBe(true);
+      await fireEvent.click(buttonOf(container));
+      expect(onclick).toHaveBeenCalledTimes(1);
+    });
+
+    it("ButtonFilled 直接渲染 filled 外观", () => {
+      const { container } = render(ButtonFilled, { props: { text: "保存", bgColor: "red" } });
+
+      expect(buttonOf(container).classList.contains("filled")).toBe(true);
+      expect(buttonOf(container).style.getPropertyValue("--bg")).toBe("red");
+    });
+  });
+
   describe("mode=icon (原 IconButton)", () => {
     it("渲染图标并可点击", async () => {
       const onclick = vi.fn();

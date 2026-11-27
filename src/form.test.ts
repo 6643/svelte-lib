@@ -1,6 +1,11 @@
 import { render, fireEvent } from "@testing-library/svelte";
 import { describe, expect, it, vi } from "vite-plus/test";
 import Input from "./Input.svelte";
+import InputText from "./InputText.svelte";
+import InputTextarea from "./InputTextarea.svelte";
+import InputNumber from "./InputNumber.svelte";
+import InputCheckbox from "./InputCheckbox.svelte";
+import InputCaptcha from "./InputCaptcha.svelte";
 import ControlledField from "../test/fixtures/ControlledField.svelte";
 
 const fill = async (input: HTMLInputElement | HTMLTextAreaElement, value: string) => {
@@ -8,6 +13,36 @@ const fill = async (input: HTMLInputElement | HTMLTextAreaElement, value: string
 };
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe("Input 文件级变体", () => {
+  it("InputText 直接渲染文本输入并支持 bind:value", async () => {
+    const { container } = render(InputText, { props: { label: "名字", value: "" } });
+    const input = container.querySelector("input") as HTMLInputElement;
+
+    await fill(input, "abc");
+    expect(input.value).toBe("abc");
+  });
+
+  it("InputTextarea 直接渲染 textarea", () => {
+    const { container } = render(InputTextarea, { props: { label: "备注", row: 3 } });
+    expect(container.querySelector("textarea")?.getAttribute("rows")).toBe("3");
+  });
+
+  it("InputNumber 直接渲染 number 控件", () => {
+    const { container } = render(InputNumber, { props: { label: "数量", value: 2 } });
+    expect((container.querySelector("input") as HTMLInputElement).type).toBe("number");
+  });
+
+  it("InputCheckbox 直接渲染 checkbox", () => {
+    const { container } = render(InputCheckbox, { props: { label: "同意" } });
+    expect((container.querySelector("input") as HTMLInputElement).type).toBe("checkbox");
+  });
+
+  it("InputCaptcha 直接渲染验证码长度", () => {
+    const { container } = render(InputCaptcha, { props: { label: "验证码", length: 4 } });
+    expect((container.querySelector("input") as HTMLInputElement).maxLength).toBe(4);
+  });
+});
 
 // 合并后所有形态都走 <Input mode=...>; 下面按 mode 分组, 断言与原 10 个组件一一对应.
 describe("Input mode=text", () => {

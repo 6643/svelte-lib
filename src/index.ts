@@ -7,12 +7,26 @@ export * from "./svgicons.ts";
 // Buttons
 // 合并了源实现的 IconButton/TextButton/FilledButton/OutlinedButton: 一处 mode 参数
 export { default as Button } from "./Button.svelte";
+export { default as ButtonIcon } from "./ButtonIcon.svelte";
+export { default as ButtonText } from "./ButtonText.svelte";
+export { default as ButtonFilled } from "./ButtonFilled.svelte";
+export { default as ButtonOutlined } from "./ButtonOutlined.svelte";
 export type { ButtonMode, ButtonProps, ButtonClickHandler } from "./buttonTypes.ts";
 
 // Input (表单控件; 与 solid 的 Input.tsx 家族对应)
 // 合并了源实现的 RangeInput/TextInput/TextArea/PasswordInput/NumberInput/EmailInput/
 // TelInput/CheckButton/RadioButton/CaptchaInput: 一处 mode 参数
 export { default as Input } from "./Input.svelte";
+export { default as InputText } from "./InputText.svelte";
+export { default as InputTextarea } from "./InputTextarea.svelte";
+export { default as InputPassword } from "./InputPassword.svelte";
+export { default as InputEmail } from "./InputEmail.svelte";
+export { default as InputTel } from "./InputTel.svelte";
+export { default as InputNumber } from "./InputNumber.svelte";
+export { default as InputRange } from "./InputRange.svelte";
+export { default as InputCheckbox } from "./InputCheckbox.svelte";
+export { default as InputRadio } from "./InputRadio.svelte";
+export { default as InputCaptcha } from "./InputCaptcha.svelte";
 export type {
   InputMode,
   InputProps,
