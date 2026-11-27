@@ -55,6 +55,11 @@ export { default as Expand } from "./Expand.svelte";
 export { default as Carousel } from "./Carousel.svelte";
 // Tab (外观由 mode 决定: 合并了源实现的 BottomTab/TopTab/LeftTab/MenuTab/NavTab)
 export { default as Tab } from "./Tab.svelte";
+export { default as TabBottom } from "./TabBottom.svelte";
+export { default as TabTop } from "./TabTop.svelte";
+export { default as TabLeft } from "./TabLeft.svelte";
+export { default as TabMenu } from "./TabMenu.svelte";
+export { default as TabNav } from "./TabNav.svelte";
 
 // Display
 export { default as AvatarImage } from "./AvatarImage.svelte";

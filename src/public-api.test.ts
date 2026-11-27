@@ -108,6 +108,11 @@ describe("public api", () => {
       "ModalTop",
       "ModalLeft",
       "ModalRight",
+      "TabBottom",
+      "TabTop",
+      "TabLeft",
+      "TabMenu",
+      "TabNav",
     ]) {
       expect((lib as Record<string, unknown>)[name], name).toBeDefined();
     }

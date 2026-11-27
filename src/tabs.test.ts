@@ -2,6 +2,9 @@ import { render, fireEvent } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import TabHost from "../test/fixtures/TabHost.svelte";
 import Tab from "./Tab.svelte";
+import TabBottom from "./TabBottom.svelte";
+import TabMenu from "./TabMenu.svelte";
+import TabNav from "./TabNav.svelte";
 import { delPos, getPos } from "./hooks/useKeepScroll.ts";
 import type { TabItem, TabMode } from "./tabTypes.ts";
 
@@ -33,6 +36,20 @@ const navButtons = (container: HTMLElement) =>
 const MODES: TabMode[] = ["bottom", "top", "left", "menu", "nav"];
 
 describe("Tab 契约", () => {
+  it("文件级变体固定自己的 mode", () => {
+    const panel = (() => {}) as never;
+    const cases = [
+      [TabBottom, "bottom"],
+      [TabMenu, "menu"],
+      [TabNav, "nav"],
+    ] as const;
+
+    for (const [Component, mode] of cases) {
+      const { container } = render(Component, { props: { items, panel } });
+      expect((container.firstElementChild as HTMLElement).dataset.mode).toBe(mode);
+    }
+  });
+
   it.each(MODES)("mode=%s 只渲染自己的根类与 data-mode", (mode) => {
     const panel = () => {};
     const { container } = render(Tab, {

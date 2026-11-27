@@ -8,3 +8,13 @@ export type TabItem = {
   name?: string;
   icon?: string;
 };
+import type { Snippet } from "svelte";
+
+
+export type TabProps = {
+  mode: TabMode;
+  items: TabItem[];
+  panel: Snippet<[number]>;
+  storageKey?: string;
+  onchange?: (index: number) => void;
+};
