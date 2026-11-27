@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import * as lib from "./index.ts";
 
@@ -101,8 +101,13 @@ describe("public api", () => {
       "ButtonOutlined",
       "InputText",
       "InputTextarea",
+      "InputPassword",
+      "InputEmail",
+      "InputTel",
       "InputNumber",
+      "InputRange",
       "InputCheckbox",
+      "InputRadio",
       "InputCaptcha",
       "ModalBottom",
       "ModalTop",
@@ -134,6 +139,15 @@ describe("public api", () => {
     expect(flatFiles.every((file) => existsSync(resolve(root, file)))).toBe(true);
     expect(existsSync(resolve(root, "input"))).toBe(false);
     expect(existsSync(resolve(root, "tab/Panel.svelte"))).toBe(false);
+
+    const nestedSvelte = readdirSync(root, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) =>
+        readdirSync(resolve(root, entry.name), { recursive: true })
+          .filter((file): file is string => typeof file === "string" && file.endsWith(".svelte"))
+          .map((file) => `${entry.name}/${file}`),
+      );
+    expect(nestedSvelte).toEqual([]);
   });
 
   it.each(EXPECTED)("%s 已导出且非空", (name) => {

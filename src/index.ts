@@ -161,7 +161,7 @@ export type { TryError } from "./hooks/createTry.svelte.ts";
 // 差异: solid 的 createTry 返回带 TryCatch 字段的对象; 这里拆成 createTry + <TryCatch> 组件
 export { default as TryCatch } from "./TryCatch.svelte";
 
-export type { TabItem, TabMode, TabDirection } from "./tabTypes.ts";
+export type { TabItem, TabMode, TabDirection, TabProps } from "./tabTypes.ts";
 
 // Route 子路径 (与 solid 的 `solid-lib/route` 对齐), 也在此处一并导出便于直接使用
 export { default as Route } from "./Route.svelte";

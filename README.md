@@ -19,6 +19,9 @@ Svelte 5 UI 组件库 (纯组件库, 非 SvelteKit 项目).
 src/            组件库源码, 整个目录会被 svelte-package 打包进 dist/
                 (单元测试与源码同目录, 发布时由 package.json 的 files 排除)
   index.ts      库入口 (按 Buttons / Input / Layout / ... 分组导出)
+  Button*.svelte / Input*.svelte / Modal*.svelte / Tab*.svelte
+                组件族与文件级变体; 同一族使用共同前缀, 例如 ButtonIcon.svelte
+  *.svelte      其他单一职责组件; 所有组件文件都在 src/ 根目录, 便于按族名前缀排序
   _.css         全局设计令牌 (CSS 变量)
   svgicons.ts   Material Symbols 图标常量 (每个图标一个具名导出)
   hooks/        依赖 Svelte 运行时的逻辑复用 (runes / attachment / effect 挂载)
@@ -65,14 +68,39 @@ pnpm run prepack                              # svelte-package -i src + publint
 
 ## 组件清单
 
-| 分组        | 组件                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Buttons     | `Button` (外观由 `mode` 决定: `filled` / `outlined` / `text` / `icon`)                                                                            |
-| Input       | `Input` (形态由 `mode` 决定: `text` / `textarea` / `password` / `email` / `tel` / `number` / `range` / `checkbox` / `radio` / `captcha`), `Field` |
-| Layout      | `Block` `Card` `CenterBox` `FlexBox` `GridBox` `StackBox`                                                                                         |
-| Interaction | `Modal` (方向由 `mode` 决定) `Expand` `Carousel` `Tab` (布局由 `mode` 决定: `bottom` / `top` / `left` / `menu` / `nav`)                           |
-| Display     | `AvatarImage` `CountDown` `Counter` `DigitWheel` `TimeLine` `ImagePlayer` `ListBox` `SortListBox` `SvgIcon`                                       |
-| Functional  | `CityPicker` `LoadMore` `ThemeSwitch` (=`ThemeToggle`) `AccentSelector` (=`AccentPicker`)                                                         |
+| 分组        | 组件                                                                                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buttons     | `Button` (兼容 `mode` 分发), `ButtonIcon` `ButtonText` `ButtonFilled` `ButtonOutlined`                                                                                          |
+| Input       | `Input` (兼容 `mode` 分发), `InputText` `InputTextarea` `InputPassword` `InputEmail` `InputTel` `InputNumber` `InputRange` `InputCheckbox` `InputRadio` `InputCaptcha`, `Field` |
+| Layout      | `Block` `Card` `CenterBox` `FlexBox` `GridBox` `StackBox`                                                                                                                       |
+| Interaction | `Modal` (兼容 `mode` 分发), `ModalBottom` `ModalTop` `ModalLeft` `ModalRight`; `Expand` `Carousel`; `Tab` (兼容 `mode` 分发), `TabBottom` `TabTop` `TabLeft` `TabMenu` `TabNav` |
+| Display     | `AvatarImage` `CountDown` `Counter` `DigitWheel` `TimeLine` `ImagePlayer` `ListBox` `SortListBox` `SvgIcon`                                                                     |
+| Functional  | `CityPicker` `LoadMore` `ThemeSwitch` (=`ThemeToggle`) `AccentSelector` (=`AccentPicker`)                                                                                       |
+
+文件命名规则是 `组件族 + PascalCase 变体`, 不使用连字符。这样同一目录按名称排序时会自然聚在一起:
+
+```text
+Button.svelte
+ButtonFilled.svelte
+ButtonIcon.svelte
+ButtonOutlined.svelte
+ButtonText.svelte
+
+Modal.svelte
+ModalBottom.svelte
+ModalLeft.svelte
+ModalRight.svelte
+ModalTop.svelte
+```
+
+旧的 `mode` 写法继续可用; 需要明确文件级入口时可以直接使用对应变体:
+
+```svelte
+<ButtonIcon icon={icon_add} ariaLabel="添加" />
+<InputEmail label="邮箱" bind:value={email} />
+<ModalBottom bind:open>内容</ModalBottom>
+<TabNav {items} {panel} />
+```
 
 ## 主题
 

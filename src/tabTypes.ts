@@ -10,7 +10,6 @@ export type TabItem = {
 };
 import type { Snippet } from "svelte";
 
-
 export type TabProps = {
   mode: TabMode;
   items: TabItem[];
