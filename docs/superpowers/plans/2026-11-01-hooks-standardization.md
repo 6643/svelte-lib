@@ -35,10 +35,12 @@
 ### Task 1: `createStorage.update` 去掉 `this` 绑定
 
 **Files:**
+
 - Modify: `src/hooks/createStorage.svelte.ts:36-39`
 - Test: `src/hooks/state-hooks.test.ts:34-47`
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `createStorage<T>(key, initial, storage?) => { value: T; update(compute: (prev: T) => T): void }` — `update` 不再依赖 `this`.
 
@@ -106,11 +108,13 @@ git commit -m "fix(hooks): createStorage.update 不再依赖 this, 解构调用�
 ### Task 2: `createCopy` 自管复位定时器
 
 **Files:**
+
 - Modify: `src/hooks/createCopy.svelte.ts`
 - Create: `test/fixtures/CopyProbe.svelte`
 - Test: `src/hooks/state-hooks.test.ts:49-67,145-165`
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `createCopy() => { readonly copied: boolean; copy(data: string | Blob): Promise<void> }` — **不再有 `dispose`**. 必须在组件初始化期调用.
 
@@ -270,12 +274,14 @@ git commit -m "refactor(hooks): createCopy 自管复位定时器, 删除 dispose
 ### Task 3: `createCountdown` 自管 interval
 
 **Files:**
+
 - Create: `test/fixtures/CountdownProbe.svelte`
 - Modify: `src/hooks/createCountdown.svelte.ts`
 - Modify: `src/CountDown.svelte:45`
 - Test: `src/hooks/createCountdown.test.ts`
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `createCountdown(options: { initial: number; onDone?: () => void; interval?: number }) => { readonly remaining: number; tick(): void }` — **不再有 `start()`**. 挂载后自动起表, 卸载自动停表.
 
@@ -469,12 +475,14 @@ git commit -m "refactor(hooks): createCountdown 自管 interval, 删除 start()"
 ### Task 4: `observer.ts` 提公共骨架, `useResize` / `useVis` 去重
 
 **Files:**
+
 - Modify: `src/hooks/observer.ts`
 - Modify: `src/hooks/useResize.ts`
 - Modify: `src/hooks/useVis.ts`
 - Test: `src/hooks/createObservers.test.ts`
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `observerAttachment<E>(Ctor: ObserverCtor<E> | undefined, notify: (entries: E[]) => void): Attachment<HTMLElement>`. 保留 `observe` 作为同名别名, 使 `createSize` / `createVisibility` 零改动 (规格非目标里明确不改它们的 `{ current, attach }` 形态).
 
@@ -508,7 +516,9 @@ describe("observerAttachment", () => {
   it("把整批记录原样交给 notify", () => {
     const fake = createFakeObserver<ResizeObserverEntry>();
     const seen: ResizeObserverEntry[][] = [];
-    observerAttachment(fake.Ctor, (entries) => { seen.push(entries); })(document.createElement("div"));
+    observerAttachment(fake.Ctor, (entries) => {
+      seen.push(entries);
+    })(document.createElement("div"));
 
     const batch = [entry(1, 1), entry(2, 2)];
     fake.emit(batch);
@@ -608,6 +618,7 @@ git commit -m "refactor(hooks): 观测类 hook 共用 observerAttachment 骨架"
 ### Task 5: `useLoadMore` 拆出独立文件
 
 **Files:**
+
 - Create: `src/hooks/useLoadMore.ts`
 - Modify: `src/hooks/createLoad.svelte.ts:73-84` (删除 `useLoadMore`)
 - Modify: `src/index.ts:126`
@@ -615,6 +626,7 @@ git commit -m "refactor(hooks): 观测类 hook 共用 observerAttachment 骨架"
 - Test: `src/hooks/scroll-hooks.test.ts`
 
 **Interfaces:**
+
 - Consumes: `LoadHandle` from Task 5 的 `createLoad.svelte.ts` (不变)
 - Produces: `useLoadMore(handle: LoadHandle, threshold?: number): Attachment<HTMLElement>` — 从 `./hooks/useLoadMore.ts` 导出.
 
@@ -688,8 +700,8 @@ export { useLoadMore } from "./hooks/useLoadMore.ts";
 `src/LoadMore.svelte:3` 改为:
 
 ```ts
-	import { createLoad, type LoadMoreFn } from './hooks/createLoad.svelte.ts';
-	import { useLoadMore } from './hooks/useLoadMore.ts';
+import { createLoad, type LoadMoreFn } from "./hooks/createLoad.svelte.ts";
+import { useLoadMore } from "./hooks/useLoadMore.ts";
 ```
 
 `test/fixtures/ScrollProbe.svelte` 的 import 同样拆成两行.
@@ -711,10 +723,12 @@ git commit -m "refactor(hooks): useLoadMore 拆出独立文件"
 ### Task 6: 删除 `useRefresh.ts` 的 re-export
 
 **Files:**
+
 - Modify: `src/hooks/useRefresh.ts:3-11`
 - Modify: `src/index.ts:109-111`
 
 **Interfaces:**
+
 - Consumes: `createPullRefresh` 及其常量 (不变)
 - Produces: `useRefresh(refresh: () => Promise<void>): Attachment<HTMLElement>` — 只导出这一个符号. `PullState` / `PULL_CLASS` 改由 `index.ts` 直接从 `createPullRefresh.svelte.ts` 导出, 公开 API 不变.
 
@@ -767,6 +781,7 @@ git commit -m "refactor(hooks): useRefresh 不再 re-export 状态机常量"
 ### Task 7: 附件类型统一为官方 `Attachment`
 
 **Files:**
+
 - Modify: `src/hooks/useScrollEnd.ts:3`
 - Modify: `src/hooks/useClickOutside.ts`
 - Modify: `src/hooks/useGestures.ts:81,130`
@@ -776,6 +791,7 @@ git commit -m "refactor(hooks): useRefresh 不再 re-export 状态机常量"
 - Test: 无新增 (类型检查即验证)
 
 **Interfaces:**
+
 - Consumes: `Attachment` from `svelte/attachments`
 - Produces: 所有附件 hook 的返回类型统一为 `Attachment<HTMLElement>` (或 `Attachment<Element>` 当目标可为任意元素).
 
@@ -830,6 +846,7 @@ git commit -m "refactor(hooks): 附件类型统一用 svelte/attachments 的 Att
 ### Task 8: 事件监听改用 `svelte/events` 的 `on()`
 
 **Files:**
+
 - Modify: `src/hooks/useClickOutside.ts:17-18`
 - Modify: `src/hooks/useScrollEnd.ts:17-22`
 - Modify: `src/hooks/useKeyPress.svelte.ts:24-25`
@@ -839,6 +856,7 @@ git commit -m "refactor(hooks): 附件类型统一用 svelte/attachments 的 Att
 - Test: `src/hooks/dom-hooks.test.ts` (现有用例应全部保持绿)
 
 **Interfaces:**
+
 - Consumes: `on` from `svelte/events`
 - Produces: 无 API 变化, 只是实现内的监听方式.
 
@@ -852,14 +870,14 @@ Expected: 全绿.
 把:
 
 ```ts
-    document.body.addEventListener("mousedown", onClick);
-    return () => document.body.removeEventListener("mousedown", onClick);
+document.body.addEventListener("mousedown", onClick);
+return () => document.body.removeEventListener("mousedown", onClick);
 ```
 
 改为 (顶部加 `import { on } from "svelte/events";`):
 
 ```ts
-    return on(document.body, "mousedown", onClick);
+return on(document.body, "mousedown", onClick);
 ```
 
 - [ ] **Step 3: 改 `useScrollEnd`**
@@ -867,23 +885,23 @@ Expected: 全绿.
 把:
 
 ```ts
-    el.addEventListener("scroll", listener, { passive: true });
+el.addEventListener("scroll", listener, { passive: true });
 
-    return () => {
-      debounced.cancel();
-      el.removeEventListener("scroll", listener);
-    };
+return () => {
+  debounced.cancel();
+  el.removeEventListener("scroll", listener);
+};
 ```
 
 改为:
 
 ```ts
-    const off = on(el, "scroll", listener, { passive: true });
+const off = on(el, "scroll", listener, { passive: true });
 
-    return () => {
-      debounced.cancel();
-      off();
-    };
+return () => {
+  debounced.cancel();
+  off();
+};
 ```
 
 - [ ] **Step 4: 改 `useKeyPress`**
@@ -891,14 +909,14 @@ Expected: 全绿.
 把:
 
 ```ts
-    window.addEventListener("keydown", onKeyDown, { capture });
-    return () => window.removeEventListener("keydown", onKeyDown, { capture });
+window.addEventListener("keydown", onKeyDown, { capture });
+return () => window.removeEventListener("keydown", onKeyDown, { capture });
 ```
 
 改为:
 
 ```ts
-    return on(window, "keydown", onKeyDown, { capture });
+return on(window, "keydown", onKeyDown, { capture });
 ```
 
 - [ ] **Step 5: 改 `createFullscreen`**
@@ -906,14 +924,14 @@ Expected: 全绿.
 把:
 
 ```ts
-    document.addEventListener("fullscreenchange", handler);
-    return () => document.removeEventListener("fullscreenchange", handler);
+document.addEventListener("fullscreenchange", handler);
+return () => document.removeEventListener("fullscreenchange", handler);
 ```
 
 改为:
 
 ```ts
-    return on(document, "fullscreenchange", handler);
+return on(document, "fullscreenchange", handler);
 ```
 
 - [ ] **Step 6: 给保留 `addEventListener` 的两处加注释**
@@ -921,9 +939,9 @@ Expected: 全绿.
 在 `src/hooks/useGestures.ts` 的 `pointerEvents` 函数体内 (监听注册那几行上方) 加:
 
 ```ts
-    // 保留 addEventListener 而非 svelte/events 的 on(): 源码 events.js 会把
-    // pointer* / touch* / wheel 延后一个微任务才真正挂载 (规避 Chrome cloneNode bug),
-    // 而手势依赖同步挂载
+// 保留 addEventListener 而非 svelte/events 的 on(): 源码 events.js 会把
+// pointer* / touch* / wheel 延后一个微任务才真正挂载 (规避 Chrome cloneNode bug),
+// 而手势依赖同步挂载
 ```
 
 在 `src/hooks/useRefresh.ts` 的监听注册那几行上方加同样原因的注释.
@@ -945,10 +963,12 @@ git commit -m "refactor(hooks): 事件监听改用 svelte/events 的 on()"
 ### Task 9: 删除空测试, 补真实覆盖
 
 **Files:**
+
 - Modify: `src/hooks/dom-hooks.test.ts:118-131`
 - Test: `src/hooks/createObservers.test.ts` (已在 Task 4 覆盖)
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: 无 API 变化.
 
@@ -988,10 +1008,12 @@ git commit -m "test(hooks): 删除 useResize/useVis 的空测试, 由假构造�
 ### Task 10: 停用 `selectRelevantMutations` 的公开导出
 
 **Files:**
+
 - Modify: `src/index.ts:99`
 - Modify: `src/hooks/useMutation.ts:3-8` (改为非导出)
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `selectRelevantMutations` 不再是包级公开 API, 仅模块内使用.
 
@@ -1029,9 +1051,11 @@ git commit -m "refactor(hooks): selectRelevantMutations 收回为模块内部函
 ### Task 11: 收紧 `peerDependencies` 版本下限
 
 **Files:**
+
 - Modify: `package.json:57`
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `peerDependencies.svelte = "^5.29.0"`
 
@@ -1075,10 +1099,12 @@ git commit -m "chore: peerDependencies 收紧到 svelte ^5.29.0 (attachment 语�
 ### Task 12: 重写 README 的命名约定与 hooks 表格
 
 **Files:**
+
 - Modify: `README.md:126-139` (命名约定)
 - Modify: `README.md:141-175` (hooks 表格与附件用法示例)
 
 **Interfaces:**
+
 - Consumes: 前 11 个任务确定的最终 API 形态
 - Produces: 无代码
 
@@ -1134,23 +1160,23 @@ git commit -m "docs: 按生命周期归属重写 hooks 命名约定"
 
 ### 1. 规格覆盖
 
-| 规格条目 | 对应任务 |
-| --- | --- |
-| 规则一: 生命周期归工厂 | Task 2 (copy), Task 3 (countdown) |
-| 规则二: `useXxx` 语义放宽 | Task 12 (README 定义) |
-| 规则三: 附件类型用官方 `Attachment` | Task 4, 5, 6, 7 |
-| 规则四: 事件监听走 `on()` | Task 8 |
-| 缺陷 1: `createCopy` 泄漏 | Task 2 |
-| 缺陷 2: `createCountdown` 手写启动 | Task 3 |
-| 缺陷 3: `createStorage.update` 的 `this` | Task 1 |
-| 缺陷 4: `useResize` / `useVis` 重复 | Task 4 |
-| 缺陷 5: `useLoadMore` 位置错误 | Task 5 |
-| 缺陷 6: `useRefresh` re-export | Task 6 |
-| 缺陷 7: 自定义附件别名 | Task 7 |
-| 缺陷 8: `selectRelevantMutations` 公开 | Task 10 |
-| 缺陷 9: peerDependencies 版本 | Task 11 |
-| 缺陷 10: 空测试 | Task 9 |
-| README 同步 | Task 12 |
+| 规格条目                                 | 对应任务                          |
+| ---------------------------------------- | --------------------------------- |
+| 规则一: 生命周期归工厂                   | Task 2 (copy), Task 3 (countdown) |
+| 规则二: `useXxx` 语义放宽                | Task 12 (README 定义)             |
+| 规则三: 附件类型用官方 `Attachment`      | Task 4, 5, 6, 7                   |
+| 规则四: 事件监听走 `on()`                | Task 8                            |
+| 缺陷 1: `createCopy` 泄漏                | Task 2                            |
+| 缺陷 2: `createCountdown` 手写启动       | Task 3                            |
+| 缺陷 3: `createStorage.update` 的 `this` | Task 1                            |
+| 缺陷 4: `useResize` / `useVis` 重复      | Task 4                            |
+| 缺陷 5: `useLoadMore` 位置错误           | Task 5                            |
+| 缺陷 6: `useRefresh` re-export           | Task 6                            |
+| 缺陷 7: 自定义附件别名                   | Task 7                            |
+| 缺陷 8: `selectRelevantMutations` 公开   | Task 10                           |
+| 缺陷 9: peerDependencies 版本            | Task 11                           |
+| 缺陷 10: 空测试                          | Task 9                            |
+| README 同步                              | Task 12                           |
 
 无遗漏.
 

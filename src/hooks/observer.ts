@@ -19,10 +19,11 @@ export type ObserverCtor<E> = new (callback: (entries: E[]) => void) => Observer
 // 返回类型故意写成窄的 `(el) => () => void`: `createSize` / `createVisibility`
 // 直接把它当 `attach` 暴露, 需要确定可调用的 cleanup. 附件形态由下面的
 // `observerAttachment` 提供同一实现.
-export const observe = <E>(
-  Ctor: ObserverCtor<E> | undefined,
-  notify: (entries: E[]) => void,
-): ((el: HTMLElement) => () => void) =>
+export const observe =
+  <E>(
+    Ctor: ObserverCtor<E> | undefined,
+    notify: (entries: E[]) => void,
+  ): ((el: HTMLElement) => () => void) =>
   (el: HTMLElement): (() => void) => {
     if (!Ctor) return () => {};
 

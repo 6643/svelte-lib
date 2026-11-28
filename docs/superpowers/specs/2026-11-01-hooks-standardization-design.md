@@ -17,12 +17,12 @@
 
 ### A. 生命周期归属四分
 
-| 归属 | 文件 | 证据 |
-| --- | --- | --- |
-| 工厂内部 `$effect` 自管 | `createFullscreen` / `createWakeLock` / `createTween` / `createDebouncedSignal` | `createFullscreen.svelte.ts:8`, `createWakeLock.svelte.ts:43`, `createTween.svelte.ts:41`, `createDebouncedSignal.svelte.ts:14` |
-| **调用方**手动接管 | `createCopy` (`dispose`) / `createCountdown` (`start`) | `createCopy.svelte.ts:57-58`, `createCountdown.svelte.ts:40-44` |
-| 附件 `(el) => cleanup` | 全部 `useXxx` | 略 |
-| 返回 `void` 但内部开 `$effect` | `useKeyPress` | `useKeyPress.svelte.ts:14` |
+| 归属                           | 文件                                                                            | 证据                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 工厂内部 `$effect` 自管        | `createFullscreen` / `createWakeLock` / `createTween` / `createDebouncedSignal` | `createFullscreen.svelte.ts:8`, `createWakeLock.svelte.ts:43`, `createTween.svelte.ts:41`, `createDebouncedSignal.svelte.ts:14` |
+| **调用方**手动接管             | `createCopy` (`dispose`) / `createCountdown` (`start`)                          | `createCopy.svelte.ts:57-58`, `createCountdown.svelte.ts:40-44`                                                                 |
+| 附件 `(el) => cleanup`         | 全部 `useXxx`                                                                   | 略                                                                                                                              |
+| 返回 `void` 但内部开 `$effect` | `useKeyPress`                                                                   | `useKeyPress.svelte.ts:14`                                                                                                      |
 
 ### B. 由此产生的真实缺陷
 
@@ -112,15 +112,15 @@ README `README.md:135` 现在把 `useXxx` 窄定义为 "返回 `(el) => cleanup`
 
 ### 阶段一: 生命周期归位 (破坏性)
 
-| 文件 | 改动 |
-| --- | --- |
-| `createCopy.svelte.ts` | 内部加 `$effect` 收尾定时器; 删除 `dispose` 及其文档示例 |
-| `createCountdown.svelte.ts` | 内部加 `$effect` 起表/停表; 删除 `start()`; 保留 `tick()` 供单测驱动 |
-| `src/CountDown.svelte:45` | 删除 `$effect(() => countdown.start())` |
-| `createStorage.svelte.ts:36-39` | `update` 去掉 `this`, 改为闭包写 `value` + 落盘 |
-| `state-hooks.test.ts` | `createCopy` 的两个用例改为经组件 (fixture) 驱动 |
-| `createCountdown.test.ts` | 全部用例改为经组件驱动; `tick()` 的纯数据用例保留 |
-| `test/fixtures/` | 新增 `CountdownProbe.svelte`; `SignalProbe` 暴露 `copy.copy()` 触发入口 |
+| 文件                            | 改动                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `createCopy.svelte.ts`          | 内部加 `$effect` 收尾定时器; 删除 `dispose` 及其文档示例                |
+| `createCountdown.svelte.ts`     | 内部加 `$effect` 起表/停表; 删除 `start()`; 保留 `tick()` 供单测驱动    |
+| `src/CountDown.svelte:45`       | 删除 `$effect(() => countdown.start())`                                 |
+| `createStorage.svelte.ts:36-39` | `update` 去掉 `this`, 改为闭包写 `value` + 落盘                         |
+| `state-hooks.test.ts`           | `createCopy` 的两个用例改为经组件 (fixture) 驱动                        |
+| `createCountdown.test.ts`       | 全部用例改为经组件驱动; `tick()` 的纯数据用例保留                       |
+| `test/fixtures/`                | 新增 `CountdownProbe.svelte`; `SignalProbe` 暴露 `copy.copy()` 触发入口 |
 
 **语义变更 (实测确认)**: `$effect` 在组件挂载后才执行, 所以工厂自持定时器意味着
 "**创建后不立即走, 挂载完成后才开始**". 实测时序:
@@ -143,32 +143,32 @@ tick=3|false|0
 
 ### 阶段二: 去重与拆文件
 
-| 文件 | 改动 |
-| --- | --- |
-| `observer.ts` | 新增 `observeAttachment(Ctor, name, notify)` 作为唯一挂载骨架 |
-| `useResize.ts` / `useVis.ts` | 各自缩成一次 `observeAttachment` 调用 |
-| `useMutation.ts` | 改走 `observeAttachment` (需支持 `MutationObserverInit` 透传); **不走 `on()`** |
-| `useLoadMore.ts` | 从 `createLoad.svelte.ts` 拆出独立文件 |
-| `useRefresh.ts` | 删除 re-export; 常量的导出改由 `index.ts` 直接指到 `createPullRefresh.svelte.ts` |
+| 文件                         | 改动                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `observer.ts`                | 新增 `observeAttachment(Ctor, name, notify)` 作为唯一挂载骨架                    |
+| `useResize.ts` / `useVis.ts` | 各自缩成一次 `observeAttachment` 调用                                            |
+| `useMutation.ts`             | 改走 `observeAttachment` (需支持 `MutationObserverInit` 透传); **不走 `on()`**   |
+| `useLoadMore.ts`             | 从 `createLoad.svelte.ts` 拆出独立文件                                           |
+| `useRefresh.ts`              | 删除 re-export; 常量的导出改由 `index.ts` 直接指到 `createPullRefresh.svelte.ts` |
 
 ### 阶段三: 类型与事件
 
-| 文件 | 改动 |
-| --- | --- |
-| 全部附件 hook | 返回类型标注为 `Attachment<HTMLElement>`; 删除 `ScrollEndAttachment` |
-| `useClickOutside` / `useScrollEnd` / `useKeyPress` / `createFullscreen` | 改用 `on()` 并删掉成对的 remove |
-| `useGestures` / `useRefresh` | 保留 `addEventListener`, 加注释说明微任务延后 |
-| `useMutation` | 保留 `observer`, 它不是事件监听器 |
+| 文件                                                                    | 改动                                                                 |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 全部附件 hook                                                           | 返回类型标注为 `Attachment<HTMLElement>`; 删除 `ScrollEndAttachment` |
+| `useClickOutside` / `useScrollEnd` / `useKeyPress` / `createFullscreen` | 改用 `on()` 并删掉成对的 remove                                      |
+| `useGestures` / `useRefresh`                                            | 保留 `addEventListener`, 加注释说明微任务延后                        |
+| `useMutation`                                                           | 保留 `observer`, 它不是事件监听器                                    |
 
 ### 阶段四: 文档与护栏
 
-| 文件 | 改动 |
-| --- | --- |
-| `README.md:130-139` | 按规则一/二重写命名约定; 更新 hooks 表格 |
-| `index.ts` | 停止导出 `selectRelevantMutations`; 跟随文件拆分调整路径 |
-| `package.json:57` | `peerDependencies.svelte` 改为 `^5.29.0` |
-| `dom-hooks.test.ts:118-131` | 删除空测试, 由 `createObservers.test.ts` 的假构造器覆盖 |
-| `public-api.test.ts` | 无需改: `selectRelevantMutations` 本就不在该清单内 (已核实) |
+| 文件                        | 改动                                                        |
+| --------------------------- | ----------------------------------------------------------- |
+| `README.md:130-139`         | 按规则一/二重写命名约定; 更新 hooks 表格                    |
+| `index.ts`                  | 停止导出 `selectRelevantMutations`; 跟随文件拆分调整路径    |
+| `package.json:57`           | `peerDependencies.svelte` 改为 `^5.29.0`                    |
+| `dom-hooks.test.ts:118-131` | 删除空测试, 由 `createObservers.test.ts` 的假构造器覆盖     |
+| `public-api.test.ts`        | 无需改: `selectRelevantMutations` 本就不在该清单内 (已核实) |
 
 ## 非目标
 

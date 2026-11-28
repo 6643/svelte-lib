@@ -1,5 +1,5 @@
 <script lang="ts">
-	// 边框色约定: 在线男性蓝, 在线女性粉, 离线灰; 其它情况用主题的 inset 背景色
+	// 边框色约定: 在线男性蓝, 在线女性粉, 离线灰
 	type Props = {
 		src: string;
 		size?: 32 | 48 | 64 | 128;
@@ -13,13 +13,13 @@
 	);
 </script>
 
-<img {src} class="avatar-image" style:--size={size} style:--color={borderColor} alt="" />
+<img {src} style:--size={size} style:--color={borderColor} alt="" />
 
 <style>
-	.avatar-image {
+	img {
 		border-radius: 50%;
 		width: calc(1px * var(--size, 48));
 		height: calc(1px * var(--size, 48));
-		border: 3px solid var(--color, var(--inset-bg));
+		border: 2px solid var(--color);
 	}
 </style>
